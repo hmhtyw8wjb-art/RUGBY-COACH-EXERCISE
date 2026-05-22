@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="RugbyCoach">
+<meta name="theme-color" content="#001440">
+<title>RugbyCoach — MHR</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#001440; --navy-mid:#001f5b; --navy-light:#002d82;
+  --blue:#0a3d9e;
+  --gold:#f5c842; --gold-dark:#d4a820; --gold-glow:rgba(245,200,66,0.22);
+  --white:#f0f4ff; --gray:#6878a8; --dark:#000b2a;
+  --card:#000e30; --border:rgba(245,200,66,0.11);
+  --shadow:0 8px 32px rgba(0,0,0,0.55);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:"Outfit",sans-serif;background:var(--dark);color:var(--white);
+  min-height:100vh;overflow-x:hidden;
+  background-image:radial-gradient(ellipse at 15% 0%,rgba(0,45,130,.3) 0%,transparent 55%),
+                   radial-gradient(ellipse at 85% 100%,rgba(0,20,64,.35) 0%,transparent 55%);
+}
+/* HEADER */
+header{
+  background:linear-gradient(135deg,#000f38 0%,var(--navy-mid) 100%);
+  border-bottom:2px solid rgba(245,200,66,.38);
+  padding:0 1.5rem;display:flex;align-items:center;
+  justify-content:space-between;height:66px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 4px 28px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.04);
+  gap:1rem;
+}
+.logo{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.logo-avatar{
+  width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);
+  overflow:hidden;cursor:pointer;position:relative;flex-shrink:0;
+  background:var(--navy-light);display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;transition:box-shadow .2s;
+}
+.logo-avatar:hover{box-shadow:0 0 0 4px var(--gold-glow)}
+.logo-avatar img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.logo-avatar input[type=file]{display:none}
+.logo-text{line-height:1}
+.logo-name{font-family:"Bebas Neue",sans-serif;font-size:1.55rem;letter-spacing:2px;color:var(--gold)}
+.logo-club{font-size:.68rem;color:var(--gray);font-family:"JetBrains Mono",monospace;letter-spacing:1.5px;text-transform:uppercase;margin-top:1px}
+nav{display:flex;gap:4px;flex-shrink:0}
+.nav-btn{
+  background:none;border:none;color:rgba(240,244,255,.6);
+  font-family:"Outfit",sans-serif;font-size:.8rem;font-weight:600;
+  padding:7px 15px;border-radius:7px;cursor:pointer;
+  transition:all .2s;letter-spacing:.5px;text-transform:uppercase;white-space:nowrap;
+}
+.nav-btn:hover{background:rgba(245,200,66,.1);color:var(--gold)}
+.nav-btn.active{background:var(--gold);color:#000b2a;font-weight:700}
+/* PAGES */
+.page{display:none}.page.active{display:block}
+.container{max-width:1400px;margin:0 auto;padding:2rem 1.5rem}
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:2rem;gap:1rem;flex-wrap:wrap}
+.section-title{font-family:"Bebas Neue",sans-serif;font-size:2.4rem;letter-spacing:2px;color:var(--gold);line-height:1}
+.section-sub{font-size:.78rem;color:var(--gray);margin-top:4px;font-family:"JetBrains Mono",monospace;letter-spacing:1px}
+/* BUTTONS */
+.btn{
+  display:inline-flex;align-items:center;gap:7px;padding:9px 19px;border-radius:8px;
+  font-family:"Outfit",sans-serif;font-size:.86rem;font-weight:600;cursor:pointer;
+  border:none;transition:all .2s;text-transform:uppercase;letter-spacing:.5px;white-space:nowrap;
+}
+.btn-primary{background:var(--gold);color:#000b2a}
+.btn-primary:hover{background:var(--gold-dark);transform:translateY(-1px);box-shadow:0 5px 18px var(--gold-glow)}
+.btn-secondary{background:rgba(245,200,66,.07);color:var(--gold);border:1px solid rgba(245,200,66,.28)}
+.btn-secondary:hover{background:rgba(245,200,66,.14);border-color:var(--gold)}
+.btn-danger{background:rgba(220,60,60,.1);color:#f08080;border:1px solid rgba(220,60,60,.22)}
+.btn-danger:hover{background:rgba(220,60,60,.2)}
+.btn-sm{padding:5px 12px;font-size:.76rem}
+/* EXO GRID */
+.exo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:1.3rem}
+.exo-card{
+  background:var(--card);border:1px solid var(--border);border-radius:13px;
+  overflow:hidden;transition:all .24s;cursor:grab;position:relative;
+}
+.exo-card:hover{transform:translateY(-4px);border-color:rgba(245,200,66,.32);box-shadow:var(--shadow)}
+.exo-card-img{
+  width:100%;height:152px;
+  background:linear-gradient(135deg,#001f5b 0%,#0a3d9e 100%);
+  display:flex;align-items:center;justify-content:center;font-size:2.4rem;
+  position:relative;overflow:hidden;
+}
+.exo-card-img img{width:100%;height:100%;object-fit:cover}
+.exo-card-img .no-img{opacity:.28;display:flex;flex-direction:column;align-items:center;gap:5px}
+.exo-card-img .no-img span{font-size:.62rem;font-family:"JetBrains Mono",monospace;color:var(--gold)}
+.cat-badge{
+  position:absolute;top:9px;right:9px;background:var(--gold);color:#000b2a;
+  font-size:.66rem;font-weight:700;padding:3px 9px;border-radius:20px;
+  font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.8px;
+}
+.exo-card-body{padding:1rem 1.1rem 1.1rem}
+.exo-card-title{font-family:"Bebas Neue",sans-serif;font-size:1.22rem;letter-spacing:1px;color:var(--white);margin-bottom:4px}
+.exo-card-desc{font-size:.79rem;color:var(--gray);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:9px}
+.exo-card-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.tag{background:rgba(245,200,66,.07);border:1px solid rgba(245,200,66,.17);color:var(--gold);font-size:.68rem;padding:2px 7px;border-radius:4px;font-family:"JetBrains Mono",monospace}
+.exo-card-actions{display:flex;gap:6px;justify-content:flex-end}
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(0,6,24,.84);z-index:1000;
+  display:flex;align-items:center;justify-content:center;
+  padding:1rem;backdrop-filter:blur(6px);
+  opacity:0;pointer-events:none;transition:opacity .22s;
+}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal{
+  background:linear-gradient(155deg,#001440 0%,#000e30 100%);
+  border:1px solid rgba(245,200,66,.16);border-radius:17px;
+  width:100%;max-width:630px;max-height:92vh;overflow-y:auto;
+  transform:translateY(22px);transition:transform .24s cubic-bezier(.34,1.2,.64,1);
+  box-shadow:0 30px 80px rgba(0,0,0,.7);
+}
+.modal-overlay.open .modal{transform:translateY(0)}
+.modal::-webkit-scrollbar{width:3px}
+.modal::-webkit-scrollbar-thumb{background:rgba(245,200,66,.18);border-radius:2px}
+.modal-header{padding:1.5rem 1.5rem 0;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem}
+.modal-title{font-family:"Bebas Neue",sans-serif;font-size:1.75rem;letter-spacing:1px;color:var(--gold)}
+.modal-close{
+  background:rgba(255,255,255,.05);border:none;color:var(--gray);font-size:1rem;
+  cursor:pointer;width:30px;height:30px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;transition:all .2s;
+}
+.modal-close:hover{background:rgba(255,255,255,.1);color:var(--white)}
+.modal-body{padding:0 1.5rem 1.5rem}
+/* FORMS */
+.form-group{margin-bottom:1.1rem}
+label{display:block;font-size:.72rem;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;font-family:"JetBrains Mono",monospace}
+input[type=text],input[type=number],textarea,select{
+  width:100%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);
+  color:var(--white);padding:9px 13px;border-radius:8px;
+  font-family:"Outfit",sans-serif;font-size:.88rem;transition:border-color .2s;appearance:none;
+}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--gold);background:rgba(245,200,66,.02)}
+textarea{resize:vertical;min-height:76px}
+select option{background:#000e30}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.img-upload-zone{
+  border:2px dashed rgba(245,200,66,.18);border-radius:10px;padding:1.5rem;
+  text-align:center;cursor:pointer;transition:all .2s;overflow:hidden;
+}
+.img-upload-zone:hover{border-color:var(--gold);background:rgba(245,200,66,.03)}
+.img-upload-zone input[type=file]{display:none}
+.upload-icon{font-size:1.7rem;margin-bottom:5px}
+.upload-text{font-size:.8rem;color:var(--gray)}
+.upload-text span{color:var(--gold)}
+.img-preview{width:100%;max-height:165px;object-fit:cover;border-radius:7px;display:none}
+.form-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:1.3rem;padding-top:1.3rem;border-top:1px solid rgba(245,200,66,.09)}
+/* CATEGORY MANAGER */
+.cat-manager{background:rgba(245,200,66,.03);border:1px solid rgba(245,200,66,.11);border-radius:10px;padding:1rem;margin-bottom:1rem}
+.cat-manager-title{font-size:.7rem;font-weight:700;color:var(--gold);font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.cat-tags-list{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:10px}
+.cat-tag{display:flex;align-items:center;gap:5px;background:rgba(245,200,66,.07);border:1px solid rgba(245,200,66,.18);color:var(--gold);font-size:.76rem;padding:4px 10px;border-radius:20px;font-family:"JetBrains Mono",monospace}
+.cat-tag-del{background:none;border:none;color:rgba(245,200,66,.45);cursor:pointer;font-size:.88rem;line-height:1;padding:0;transition:color .2s}
+.cat-tag-del:hover{color:#f08080}
+.cat-add-row{display:flex;gap:8px}
+.cat-add-row input{flex:1;padding:7px 11px;font-size:.83rem}
+/* TOOLBAR */
+.toolbar{display:flex;gap:.8rem;margin-bottom:1.8rem;flex-wrap:wrap;align-items:center}
+.search-wrap{flex:1;min-width:170px;position:relative}
+.search-wrap input{padding-left:36px}
+.search-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--gray);font-size:.92rem}
+.filter-group{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.filter-btn{
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);color:var(--gray);
+  padding:5px 12px;border-radius:20px;font-size:.76rem;cursor:pointer;
+  transition:all .2s;font-family:"Outfit",sans-serif;font-weight:500;
+}
+.filter-btn.active,.filter-btn:hover{background:rgba(245,200,66,.1);border-color:rgba(245,200,66,.38);color:var(--gold)}
+.cats-btn{
+  background:none;border:1px dashed rgba(245,200,66,.25);color:rgba(245,200,66,.55);
+  padding:5px 11px;border-radius:20px;font-size:.73rem;cursor:pointer;
+  transition:all .2s;font-family:"Outfit",sans-serif;
+}
+.cats-btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(245,200,66,.05)}
+/* EMPTY */
+.empty-state{text-align:center;padding:4rem 2rem;color:var(--gray)}
+.empty-icon{font-size:3.2rem;margin-bottom:1rem;opacity:.32}
+.empty-state h3{font-family:"Bebas Neue",sans-serif;font-size:1.35rem;color:var(--white);margin-bottom:6px;opacity:.65}
+.empty-state p{font-size:.84rem}
+/* SESSION BUILDER */
+.session-layout{display:grid;grid-template-columns:315px 1fr;gap:1.7rem;align-items:start}
+.lib-panel{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;position:sticky;top:78px}
+.lib-panel-header{
+  padding:.9rem 1.1rem;background:linear-gradient(135deg,#001440,#001f5b);
+  border-bottom:1px solid rgba(245,200,66,.09);display:flex;align-items:center;justify-content:space-between;gap:7px;
+}
+.lib-panel-title{font-family:"Bebas Neue",sans-serif;font-size:1rem;letter-spacing:1px;color:var(--gold)}
+.lib-list{max-height:calc(100vh - 175px);overflow-y:auto;padding:.65rem;display:flex;flex-direction:column;gap:5px}
+.lib-list::-webkit-scrollbar{width:3px}
+.lib-list::-webkit-scrollbar-thumb{background:rgba(245,200,66,.18);border-radius:2px}
+.lib-item{
+  background:rgba(255,255,255,.03);border:1px solid transparent;border-radius:7px;
+  padding:8px 10px;cursor:grab;transition:all .17s;display:flex;align-items:center;gap:9px;
+}
+.lib-item:hover{border-color:rgba(245,200,66,.22);background:rgba(245,200,66,.03)}
+.lib-item:active{cursor:grabbing;opacity:.52}
+.lib-thumb{
+  width:40px;height:32px;border-radius:5px;background:var(--navy-light);overflow:hidden;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--gold);opacity:.65;
+}
+.lib-thumb img{width:100%;height:100%;object-fit:cover}
+.lib-info{flex:1;min-width:0}
+.lib-name{font-size:.8rem;font-weight:600;color:var(--white);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib-cat{font-size:.66rem;color:var(--gold);font-family:"JetBrains Mono",monospace;opacity:.62}
+.drag-handle{color:var(--gray);font-size:.95rem;opacity:.42;flex-shrink:0}
+/* SESSION RIGHT */
+.session-builder{display:flex;flex-direction:column;gap:1.3rem}
+.session-meta{background:var(--card);border:1px solid var(--border);border-radius:13px;padding:1.3rem}
+.session-meta-title{font-family:"Bebas Neue",sans-serif;font-size:1rem;letter-spacing:1px;color:var(--gold);margin-bottom:.9rem}
+.session-meta-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.85rem}
+.drop-zone{
+  background:var(--card);border:2px dashed rgba(245,200,66,.13);border-radius:13px;
+  min-height:270px;transition:all .2s;padding:.85rem;
+}
+.drop-zone.over{border-color:var(--gold);background:rgba(245,200,66,.02);box-shadow:0 0 35px rgba(245,200,66,.07)}
+.drop-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;height:190px;color:var(--gray);font-size:.85rem;gap:9px;opacity:.52}
+.drop-empty .di{font-size:2rem}
+.ses-list{display:flex;flex-direction:column;gap:8px}
+.ses-item{
+  background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);
+  border-radius:10px;display:flex;align-items:center;gap:9px;padding:10px;transition:all .2s;
+}
+.ses-item:hover{border-color:rgba(245,200,66,.22)}
+.ses-item.drop-over{border-top:2px solid var(--gold)}
+.ses-num{
+  width:25px;height:25px;background:var(--gold);color:#000b2a;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:.76rem;font-weight:700;
+  flex-shrink:0;font-family:"Bebas Neue",sans-serif;
+}
+.ses-thumb{
+  width:46px;height:36px;border-radius:6px;background:var(--navy-light);overflow:hidden;
+  flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.05rem;color:var(--gold);opacity:.65;
+}
+.ses-thumb img{width:100%;height:100%;object-fit:cover}
+.ses-info{flex:1;min-width:0}
+.ses-name{font-weight:600;color:var(--white);font-size:.84rem;margin-bottom:1px}
+.ses-cat{font-size:.68rem;color:var(--gold);font-family:"JetBrains Mono",monospace;opacity:.62}
+.ses-dur{display:flex;align-items:center;gap:5px}
+.dur-input{width:63px;text-align:center;padding:5px 6px;font-size:.81rem;font-family:"JetBrains Mono",monospace;font-weight:500}
+.dur-label{font-size:.7rem;color:var(--gray)}
+.ses-remove{background:none;border:none;color:var(--gray);cursor:pointer;padding:3px;font-size:.95rem;transition:color .17s}
+.ses-remove:hover{color:#f08080}
+.ses-drag{color:var(--gray);cursor:grab;padding:3px;opacity:.38;font-size:.95rem}
+/* SUMMARY */
+.summary{
+  background:linear-gradient(135deg,var(--navy-mid),var(--navy));border:1px solid rgba(245,200,66,.13);
+  border-radius:11px;padding:.9rem 1.3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;
+}
+.summary-stats{display:flex;gap:2.5rem}
+.stat{text-align:center}
+.stat-val{font-family:"Bebas Neue",sans-serif;font-size:1.75rem;color:var(--gold);line-height:1}
+.stat-lbl{font-size:.68rem;color:var(--gray);font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:1px;margin-top:2px}
+/* SESSIONS GRID */
+.sessions-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.3rem}
+.ses-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.3rem;transition:all .24s;cursor:pointer}
+.ses-card:hover{transform:translateY(-3px);border-color:rgba(245,200,66,.32);box-shadow:var(--shadow)}
+.ses-card-hdr{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:.85rem}
+.ses-card-title{font-family:"Bebas Neue",sans-serif;font-size:1.3rem;letter-spacing:1px;color:var(--white)}
+.ses-card-date{font-size:.7rem;color:var(--gray);font-family:"JetBrains Mono",monospace}
+.ses-card-meta{display:flex;gap:.7rem;margin-bottom:.85rem;flex-wrap:wrap}
+.meta-pill{background:rgba(245,200,66,.06);border:1px solid rgba(245,200,66,.13);padding:3px 10px;border-radius:20px;font-size:.72rem;color:var(--gold);font-family:"JetBrains Mono",monospace}
+.exo-pills{display:flex;gap:5px;flex-wrap:wrap}
+.exo-pill{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);padding:2px 8px;border-radius:4px;font-size:.7rem;color:var(--gray);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.ses-card-actions{display:flex;gap:6px;margin-top:1rem;justify-content:flex-end}
+/* DETAIL */
+.det-section{margin-bottom:1.1rem}
+.det-label{font-size:.7rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;font-family:"JetBrains Mono",monospace;margin-bottom:5px}
+.det-text{font-size:.86rem;color:var(--white);line-height:1.65}
+.det-img{width:100%;border-radius:9px;max-height:235px;object-fit:cover;margin-bottom:1.1rem}
+/* TOAST */
+.toast{
+  position:fixed;bottom:1.4rem;right:1.4rem;background:var(--gold);color:#000b2a;
+  padding:10px 17px;border-radius:9px;font-weight:700;font-size:.86rem;z-index:9999;
+  transform:translateY(70px);opacity:0;transition:all .3s cubic-bezier(.34,1.5,.64,1);
+  box-shadow:0 8px 24px rgba(0,0,0,.45);
+}
+.toast.show{transform:translateY(0);opacity:1}
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+.exo-card,.ses-card{animation:fadeUp .27s ease both}
+/* PWA BANNER */
+.pwa-banner{
+  background:linear-gradient(135deg,var(--navy-mid),var(--blue));border:1px solid rgba(245,200,66,.18);
+  border-radius:11px;padding:1rem 1.1rem;margin-bottom:1.5rem;
+  display:flex;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.pwa-banner-text{flex:1;min-width:190px}
+.pwa-banner-text strong{color:var(--gold);display:block;margin-bottom:2px;font-size:.88rem}
+.pwa-banner-text span{font-size:.78rem;color:var(--gray)}
+.pwa-close{background:none;border:none;color:var(--gray);cursor:pointer;font-size:1.05rem}
+/* PRINT */
+@media print{
+  header,.lib-panel,.summary .btn,.ses-remove,.ses-drag,
+  nav,.btn-primary,.btn-secondary,.ses-card-actions{display:none!important}
+  body{background:white;color:black}
+  .session-builder{width:100%}
+  .ses-item{border:1px solid #ddd}
+}
+/* RESPONSIVE */
+@media(max-width:960px){
+  .session-layout{grid-template-columns:1fr}
+  .lib-panel{position:static}
+  .lib-list{max-height:210px}
+  .session-meta-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  header{padding:0 1rem;height:58px}
+  .logo-name{font-size:1.2rem}
+  .logo-club{display:none}
+  .nav-btn{padding:6px 10px;font-size:.74rem}
+  .exo-grid{grid-template-columns:1fr}
+  .sessions-grid{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  .session-meta-grid{grid-template-columns:1fr}
+  .summary-stats{gap:1.4rem}
+  .section-title{font-size:1.75rem}
+  .container{padding:1.1rem .9rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-avatar" title="Changer ma photo" id="avatar-zone">
+      <input type="file" id="avatar-input" accept="image/*">
+      <span id="avatar-emoji">&#128100;</span>
+      <img id="avatar-img" alt="photo">
+    </div>
+    <div class="logo-text">
+      <div class="logo-name">RugbyCoach</div>
+      <div class="logo-club">MHR &middot; Montpellier</div>
+    </div>
+  </div>
+  <nav>
+    <button class="nav-btn active" id="nav-exos">Exercices</button>
+    <button class="nav-btn" id="nav-builder">Cr&eacute;er S&eacute;ance</button>
+    <button class="nav-btn" id="nav-sessions">Mes S&eacute;ances</button>
+  </nav>
+</header>
+
+<!-- PAGE EXERCICES -->
+<div id="page-exos" class="page active">
+  <div class="container">
+    <div id="pwa-banner" class="pwa-banner" style="display:none">
+      <div style="font-size:1.7rem">&#128241;</div>
+      <div class="pwa-banner-text">
+        <strong>Installer sur iPad / iPhone</strong>
+        <span>Bouton Partager &#8593; &rarr; "Sur l'&eacute;cran d'accueil" pour une app hors-ligne</span>
+      </div>
+      <button class="pwa-close" id="pwa-close-btn">&#10005;</button>
+    </div>
+    <div class="section-header">
+      <div>
+        <div class="section-title">Base d&apos;Exercices</div>
+        <div class="section-sub" id="exo-count">0 exercices</div>
+      </div>
+      <button class="btn btn-primary" id="btn-new-exo">&#65291; Nouvel Exercice</button>
+    </div>
+    <div class="toolbar">
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="exo-search" placeholder="Rechercher un exercice&hellip;">
+      </div>
+      <div class="filter-group" id="filter-group"></div>
+      <button class="cats-btn" id="btn-manage-cats">&#9881; Cat&eacute;gories</button>
+    </div>
+    <div class="exo-grid" id="exo-grid"></div>
+  </div>
+</div>
+
+<!-- PAGE BUILDER -->
+<div id="page-builder" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Cr&eacute;er une S&eacute;ance</div>
+        <div class="section-sub">Glissez les exercices depuis la biblioth&egrave;que</div>
+      </div>
+      <div style="display:flex;gap:9px">
+        <button class="btn btn-secondary" id="btn-clear-session">Effacer</button>
+        <button class="btn btn-primary" id="btn-save-session">&#128190; Enregistrer</button>
+      </div>
+    </div>
+    <div class="session-layout">
+      <div class="lib-panel">
+        <div class="lib-panel-header">
+          <span class="lib-panel-title">&#128218; Biblioth&egrave;que</span>
+          <input type="text" id="lib-search" placeholder="Filtrer&hellip;" style="width:105px;padding:4px 9px;font-size:.76rem;border-radius:6px">
+        </div>
+        <div class="lib-list" id="lib-list"></div>
+      </div>
+      <div class="session-builder">
+        <div class="session-meta">
+          <div class="session-meta-title">&#128203; Informations</div>
+          <div class="session-meta-grid">
+            <div class="form-group" style="margin:0">
+              <label>Titre *</label>
+              <input type="text" id="ses-title" placeholder="Ex: S&eacute;ance plaquage&hellip;">
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>Niveau</label>
+              <select id="ses-level">
+                <option value="">&#8212; S&eacute;lectionner &#8212;</option>
+                <option>D&eacute;butant</option>
+                <option>Interm&eacute;diaire</option>
+                <option>Avanc&eacute;</option>
+                <option>&Eacute;lite</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0">
+              <label>&Eacute;quipe</label>
+              <select id="ses-team">
+                <option value="">&#8212; S&eacute;lectionner &#8212;</option>
+                <option>M12</option><option>M14</option><option>M16</option>
+                <option>M18</option><option>Seniors</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group" style="margin-top:.85rem;margin-bottom:0">
+            <label>Objectifs</label>
+            <textarea id="ses-goals" rows="2" placeholder="D&eacute;crivez les objectifs&hellip;"></textarea>
+          </div>
+        </div>
+        <div class="summary">
+          <div class="summary-stats">
+            <div class="stat"><div class="stat-val" id="stat-exos">0</div><div class="stat-lbl">Exercices</div></div>
+            <div class="stat"><div class="stat-val" id="stat-dur">0 min</div><div class="stat-lbl">Dur&eacute;e</div></div>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="btn-print">&#128424; Imprimer</button>
+        </div>
+        <div class="drop-zone" id="drop-zone">
+          <div class="ses-list" id="ses-list"></div>
+          <div class="drop-empty" id="drop-hint">
+            <div class="di">&#11015;&#65039;</div>
+            <div>Glissez des exercices ici depuis la biblioth&egrave;que</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE SESSIONS -->
+<div id="page-sessions" class="page">
+  <div class="container">
+    <div class="section-header">
+      <div>
+        <div class="section-title">Mes S&eacute;ances</div>
+        <div class="section-sub" id="sessions-count">0 s&eacute;ance(s)</div>
+      </div>
+      <button class="btn btn-primary" id="btn-new-session">&#65291; Nouvelle S&eacute;ance</button>
+    </div>
+    <div class="sessions-grid" id="sessions-grid"></div>
+  </div>
+</div>
+
+<!-- MODAL EXERCICE -->
+<div class="modal-overlay" id="modal-exo">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="modal-exo-title">Nouvel Exercice</div>
+      <button class="modal-close" id="modal-exo-close">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-group">
+        <div class="img-upload-zone" id="img-zone">
+          <input type="file" id="img-input" accept="image/*">
+          <img id="img-preview" class="img-preview" alt="">
+          <div id="upload-ph">
+            <div class="upload-icon">&#128248;</div>
+            <div class="upload-text">Toucher pour ajouter une <span>photo</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nom de l&apos;exercice *</label>
+          <input type="text" id="exo-name" placeholder="Ex: 2 contre 1 appui&hellip;">
+        </div>
+        <div class="form-group">
+          <label>Cat&eacute;gorie *</label>
+          <select id="exo-cat"></select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="exo-desc" rows="3" placeholder="D&eacute;roulement de l&apos;exercice&hellip;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Consignes</label>
+        <textarea id="exo-cons" rows="3" placeholder="R&egrave;gles, contraintes, variantes&hellip;"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Buts / Objectifs</label>
+        <textarea id="exo-buts" rows="2" placeholder="Ce que les joueurs doivent acqu&eacute;rir&hellip;"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nb joueurs</label>
+          <input type="text" id="exo-joueurs" placeholder="Ex: 6 &agrave; 12">
+        </div>
+        <div class="form-group">
+          <label>Mat&eacute;riel</label>
+          <input type="text" id="exo-materiel" placeholder="Ballons, plots&hellip;">
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-secondary" id="modal-exo-cancel">Annuler</button>
+        <button class="btn btn-primary" id="modal-exo-save">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL CATEGORIES -->
+<div class="modal-overlay" id="modal-cats">
+  <div class="modal" style="max-width:470px">
+    <div class="modal-header">
+      <div class="modal-title">Cat&eacute;gories</div>
+      <button class="modal-close" id="modal-cats-close">&#10005;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:.82rem;color:var(--gray);margin-bottom:1.1rem">
+        G&eacute;rez vos cat&eacute;gories. Les cat&eacute;gories par d&eacute;faut ne peuvent pas &ecirc;tre supprim&eacute;es.
+      </p>
+      <div class="cat-manager">
+        <div class="cat-manager-title">Cat&eacute;gories actives</div>
+        <div class="cat-tags-list" id="cat-tags-list"></div>
+        <div class="cat-add-row">
+          <input type="text" id="new-cat-input" placeholder="Nouvelle cat&eacute;gorie&hellip;">
+          <button class="btn btn-primary btn-sm" id="btn-add-cat">&#65291; Ajouter</button>
+        </div>
+      </div>
+      <div class="form-actions" style="border:none;padding:0">
+        <button class="btn btn-primary" id="modal-cats-ok">Fermer</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL EXERCICE -->
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="detail-title"></div>
+      <button class="modal-close" id="modal-detail-close">&#10005;</button>
+    </div>
+    <div class="modal-body" id="detail-body"></div>
+  </div>
+</div>
+
+<!-- MODAL DETAIL SEANCE -->
+<div class="modal-overlay" id="modal-ses-detail">
+  <div class="modal" style="max-width:750px">
+    <div class="modal-header">
+      <div class="modal-title" id="sd-title"></div>
+      <button class="modal-close" id="modal-sd-close">&#10005;</button>
+    </div>
+    <div class="modal-body" id="sd-body"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function() {
+  // ---- STATE ----
+  var exercises     = JSON.parse(localStorage.getItem('rc_exercises')   || '[]');
+  var savedSessions = JSON.parse(localStorage.getItem('rc_sessions')    || '[]');
+  var customCats    = JSON.parse(localStorage.getItem('rc_custom_cats') || '[]');
+  var session       = { items: [] };
+  var editId        = null;
+  var currentFilter = 'all';
+  var dragId        = null;
+  var dragFromLib   = true;
+  var dragSesIdx    = null;
+
+  var DEFAULT_CATS = ['Attaque','D\u00e9fense','Touche','M\u00eal\u00e9e','Physique','Technique','Jeu au pied','\u00c9chauffement'];
+
+  function allCats() { return DEFAULT_CATS.concat(customCats); }
+  function saveCats() { localStorage.setItem('rc_custom_cats', JSON.stringify(customCats)); }
+  function saveExos() { localStorage.setItem('rc_exercises',   JSON.stringify(exercises)); }
+  function saveSess() { localStorage.setItem('rc_sessions',    JSON.stringify(savedSessions)); }
+  function genId()   { return Date.now().toString(36) + Math.random().toString(36).slice(2); }
+
+  // ---- TOAST ----
+  function toast(msg) {
+    var t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(function() { t.classList.remove('show'); }, 2600);
+  }
+
+  // ---- FORMAT ----
+  function fmtDur(m) {
+    if (!m) return '\u2014';
+    if (m < 60) return m + ' min';
+    var h = Math.floor(m/60), r = m%60;
+    return r > 0 ? h+'h'+r+'min' : h+'h';
+  }
+
+  // ---- AVATAR ----
+  document.getElementById('avatar-zone').addEventListener('click', function() {
+    document.getElementById('avatar-input').click();
+  });
+  document.getElementById('avatar-input').addEventListener('change', function(e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(ev) {
+      localStorage.setItem('rc_avatar', ev.target.result);
+      applyAvatar(ev.target.result);
+      toast('\u2705 Photo mise \u00e0 jour');
+    };
+    r.readAsDataURL(f);
+  });
+  function applyAvatar(src) {
+    var img = document.getElementById('avatar-img');
+    var em  = document.getElementById('avatar-emoji');
+    img.src = src; img.style.display = 'block'; em.style.display = 'none';
+  }
+  var savedAv = localStorage.getItem('rc_avatar');
+  if (savedAv) applyAvatar(savedAv);
+
+  // ---- NAVIGATION ----
+  function showPage(id) {
+    ['exos','builder','sessions'].forEach(function(p) {
+      document.getElementById('page-'+p).classList.remove('active');
+      document.getElementById('nav-'+p).classList.remove('active');
+    });
+    document.getElementById('page-'+id).classList.add('active');
+    document.getElementById('nav-'+id).classList.add('active');
+    if (id === 'exos')     { renderFilters(); renderExos(); }
+    if (id === 'builder')  renderLib();
+    if (id === 'sessions') renderSessions();
+  }
+  document.getElementById('nav-exos').addEventListener('click',     function() { showPage('exos'); });
+  document.getElementById('nav-builder').addEventListener('click',  function() { showPage('builder'); });
+  document.getElementById('nav-sessions').addEventListener('click', function() { showPage('sessions'); });
+  document.getElementById('btn-new-session').addEventListener('click', function() { showPage('builder'); });
+
+  // ---- PWA BANNER ----
+  var isMobile = /iPhone|iPad|Android/i.test(navigator.userAgent);
+  var isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+  if (isMobile && !isStandalone) document.getElementById('pwa-banner').style.display = 'flex';
+  document.getElementById('pwa-close-btn').addEventListener('click', function() {
+    document.getElementById('pwa-banner').style.display = 'none';
+  });
+
+  // ---- CATEGORIES ----
+  function renderFilters() {
+    var fg = document.getElementById('filter-group');
+    var cats = allCats();
+    var html = '<button class="filter-btn' + (currentFilter==='all'?' active':'') + '" data-cat="all">Tous</button>';
+    cats.forEach(function(c) {
+      html += '<button class="filter-btn' + (currentFilter===c?' active':'') + '" data-cat="'+escH(c)+'">'+escH(c)+'</button>';
+    });
+    fg.innerHTML = html;
+    fg.querySelectorAll('.filter-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        currentFilter = this.dataset.cat;
+        renderFilters();
+        renderExos();
+      });
+    });
+  }
+
+  function renderCatTags() {
+    var list = document.getElementById('cat-tags-list');
+    var html = '';
+    allCats().forEach(function(c) {
+      var isDef = DEFAULT_CATS.indexOf(c) >= 0;
+      html += '<span class="cat-tag">'+escH(c);
+      if (!isDef) html += '<button class="cat-tag-del" data-cat="'+escH(c)+'">&#10005;</button>';
+      html += '</span>';
+    });
+    list.innerHTML = html;
+    list.querySelectorAll('.cat-tag-del').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var cat = this.dataset.cat;
+        var inUse = exercises.some(function(e) { return e.category === cat; });
+        if (inUse && !confirm('Des exercices utilisent "'+cat+'". Supprimer quand m\u00eame ?')) return;
+        customCats = customCats.filter(function(c) { return c !== cat; });
+        saveCats(); renderCatTags(); toast('\ud83d\uddd1 Cat\u00e9gorie supprim\u00e9e');
+      });
+    });
+  }
+
+  function populateCatSelect(current) {
+    var sel = document.getElementById('exo-cat');
+    var html = '<option value="">\u2014 S\u00e9lectionner \u2014</option>';
+    allCats().forEach(function(c) {
+      html += '<option value="'+escH(c)+'"'+(c===current?' selected':'')+'>'+escH(c)+'</option>';
+    });
+    sel.innerHTML = html;
+  }
+
+  document.getElementById('btn-manage-cats').addEventListener('click', function() {
+    renderCatTags();
+    document.getElementById('modal-cats').classList.add('open');
+  });
+  document.getElementById('modal-cats-close').addEventListener('click', closeCatModal);
+  document.getElementById('modal-cats-ok').addEventListener('click',    closeCatModal);
+  function closeCatModal() {
+    document.getElementById('modal-cats').classList.remove('open');
+    renderFilters(); renderExos(); populateCatSelect('');
+  }
+
+  document.getElementById('btn-add-cat').addEventListener('click', addCat);
+  document.getElementById('new-cat-input').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') addCat();
+  });
+  function addCat() {
+    var input = document.getElementById('new-cat-input');
+    var val = input.value.trim(); if (!val) return;
+    var lower = val.toLowerCase();
+    if (allCats().some(function(c) { return c.toLowerCase() === lower; })) {
+      toast('\u26a0\ufe0f Cette cat\u00e9gorie existe d\u00e9j\u00e0'); return;
+    }
+    customCats.push(val); saveCats(); input.value = ''; renderCatTags(); toast('\u2705 Cat\u00e9gorie ajout\u00e9e');
+  }
+
+  // ---- EXO MODAL ----
+  document.getElementById('btn-new-exo').addEventListener('click', function() { openExoModal(null); });
+  document.getElementById('modal-exo-close').addEventListener('click',   closeExoModal);
+  document.getElementById('modal-exo-cancel').addEventListener('click',  closeExoModal);
+  document.getElementById('modal-exo-save').addEventListener('click',    saveExo);
+
+  document.getElementById('img-zone').addEventListener('click', function() {
+    document.getElementById('img-input').click();
+  });
+  document.getElementById('img-input').addEventListener('change', function(e) {
+    var f = e.target.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function(ev) {
+      var preview = document.getElementById('img-preview');
+      preview.src = ev.target.result;
+      preview.style.display = 'block';
+      document.getElementById('upload-ph').style.display = 'none';
+    };
+    r.readAsDataURL(f);
+  });
+
+  function openExoModal(id) {
+    editId = id;
+    populateCatSelect('');
+    document.getElementById('modal-exo-title').textContent = id ? 'Modifier Exercice' : 'Nouvel Exercice';
+    var fields = ['exo-name','exo-desc','exo-cons','exo-buts','exo-joueurs','exo-materiel'];
+    if (id) {
+      var e = exercises.find(function(x) { return x.id === id; });
+      if (e) {
+        document.getElementById('exo-name').value    = e.name        || '';
+        document.getElementById('exo-desc').value    = e.description || '';
+        document.getElementById('exo-cons').value    = e.consignes   || '';
+        document.getElementById('exo-buts').value    = e.buts        || '';
+        document.getElementById('exo-joueurs').value = e.joueurs     || '';
+        document.getElementById('exo-materiel').value= e.materiel    || '';
+        populateCatSelect(e.category || '');
+        if (e.image) {
+          document.getElementById('img-preview').src = e.image;
+          document.getElementById('img-preview').style.display = 'block';
+          document.getElementById('upload-ph').style.display = 'none';
+        } else {
+          document.getElementById('img-preview').style.display = 'none';
+          document.getElementById('upload-ph').style.display = 'block';
+        }
+      }
+    } else {
+      fields.forEach(function(f) { document.getElementById(f).value = ''; });
+      document.getElementById('img-preview').style.display = 'none';
+      document.getElementById('upload-ph').style.display = 'block';
+      document.getElementById('img-preview').src = '';
+    }
+    document.getElementById('modal-exo').classList.add('open');
+  }
+
+  function closeExoModal() {
+    document.getElementById('modal-exo').classList.remove('open');
+    editId = null;
+  }
+
+  function saveExo() {
+    var name = document.getElementById('exo-name').value.trim();
+    var cat  = document.getElementById('exo-cat').value;
+    if (!name) { toast('\u26a0\ufe0f Le nom est obligatoire'); return; }
+    if (!cat)  { toast('\u26a0\ufe0f La cat\u00e9gorie est obligatoire'); return; }
+    var imgEl = document.getElementById('img-preview');
+    var image = imgEl.style.display !== 'none' ? imgEl.src : null;
+    var data = {
+      id:          editId || genId(),
+      name:        name,
+      category:    cat,
+      description: document.getElementById('exo-desc').value.trim(),
+      consignes:   document.getElementById('exo-cons').value.trim(),
+      buts:        document.getElementById('exo-buts').value.trim(),
+      joueurs:     document.getElementById('exo-joueurs').value.trim(),
+      materiel:    document.getElementById('exo-materiel').value.trim(),
+      image:       image,
+      createdAt:   editId ? (function() { var ex = exercises.find(function(x){return x.id===editId;}); return ex ? ex.createdAt : Date.now(); })() : Date.now()
+    };
+    if (editId) {
+      exercises = exercises.map(function(x) { return x.id === editId ? data : x; });
+      toast('\u2705 Exercice modifi\u00e9');
+    } else {
+      exercises.unshift(data);
+      toast('\u2705 Exercice ajout\u00e9');
+    }
+    saveExos(); closeExoModal(); renderExos(); renderLib();
+  }
+
+  function deleteExo(id) {
+    if (!confirm('Supprimer cet exercice ?')) return;
+    exercises = exercises.filter(function(x) { return x.id !== id; });
+    saveExos(); renderExos(); renderLib(); toast('\ud83d\uddd1 Exercice supprim\u00e9');
+  }
+
+  // ---- DETAIL MODAL ----
+  document.getElementById('modal-detail-close').addEventListener('click', function() {
+    document.getElementById('modal-detail').classList.remove('open');
+  });
+
+  function openDetail(id) {
+    var e = exercises.find(function(x) { return x.id === id; }); if (!e) return;
+    document.getElementById('detail-title').textContent = e.name;
+    var html = '';
+    if (e.image) html += '<img src="'+e.image+'" class="det-img" alt="">';
+    html += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1rem">';
+    if (e.category) html += '<span class="tag">'+escH(e.category)+'</span>';
+    if (e.joueurs)  html += '<span class="tag">&#128101; '+escH(e.joueurs)+'</span>';
+    if (e.materiel) html += '<span class="tag">&#128230; '+escH(e.materiel)+'</span>';
+    html += '</div>';
+    if (e.description) html += '<div class="det-section"><div class="det-label">Description</div><div class="det-text">'+escH(e.description).replace(/\n/g,'<br>')+'</div></div>';
+    if (e.consignes)   html += '<div class="det-section"><div class="det-label">Consignes</div><div class="det-text">'+escH(e.consignes).replace(/\n/g,'<br>')+'</div></div>';
+    if (e.buts)        html += '<div class="det-section"><div class="det-label">Buts / Objectifs</div><div class="det-text">'+escH(e.buts).replace(/\n/g,'<br>')+'</div></div>';
+    html += '<div class="form-actions" style="border:none;padding:0;margin-top:1.3rem">';
+    html += '<button class="btn btn-secondary btn-sm" onclick="document.getElementById(\'modal-detail\').classList.remove(\'open\')">Fermer</button>';
+    html += '<button class="btn btn-primary btn-sm" id="det-edit-btn">&#9999;&#65039; Modifier</button>';
+    html += '</div>';
+    document.getElementById('detail-body').innerHTML = html;
+    document.getElementById('det-edit-btn').addEventListener('click', function() {
+      document.getElementById('modal-detail').classList.remove('open');
+      openExoModal(id);
+    });
+    document.getElementById('modal-detail').classList.add('open');
+  }
+
+  // ---- RENDER EXERCISES ----
+  function renderExos() {
+    var search = document.getElementById('exo-search').value.toLowerCase();
+    var filtered = exercises.filter(function(e) {
+      var mc = currentFilter === 'all' || e.category === currentFilter;
+      var ms = !search || e.name.toLowerCase().indexOf(search) >= 0 || (e.description||'').toLowerCase().indexOf(search) >= 0;
+      return mc && ms;
+    });
+    document.getElementById('exo-count').textContent = exercises.length + ' exercice' + (exercises.length !== 1 ? 's' : '') + ' enregistr\u00e9' + (exercises.length !== 1 ? 's' : '');
+    var grid = document.getElementById('exo-grid');
+    if (!exercises.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">&#127951;</div><h3>Aucun exercice</h3><p>Cliquez sur "Nouvel Exercice" pour commencer</p></div>';
+      return;
+    }
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">&#128269;</div><h3>Aucun r\u00e9sultat</h3><p>Aucun exercice ne correspond \u00e0 votre recherche</p></div>';
+      return;
+    }
+    grid.innerHTML = '';
+    filtered.forEach(function(e, i) {
+      var card = document.createElement('div');
+      card.className = 'exo-card';
+      card.draggable = true;
+      card.style.animationDelay = (i * 0.04) + 's';
+      var imgHtml = e.image
+        ? '<img src="'+e.image+'" alt="'+escH(e.name)+'">'
+        : '<div class="no-img">&#127951;<span>PAS DE PHOTO</span></div>';
+      var badgeHtml = e.category ? '<span class="cat-badge">'+escH(e.category)+'</span>' : '';
+      var tagsHtml = '';
+      if (e.joueurs)  tagsHtml += '<span class="tag">&#128101; '+escH(e.joueurs)+'</span>';
+      if (e.materiel) tagsHtml += '<span class="tag">&#128230; '+escH(e.materiel)+'</span>';
+      card.innerHTML =
+        '<div class="exo-card-img">'+imgHtml+badgeHtml+'</div>'+
+        '<div class="exo-card-body">'+
+          '<div class="exo-card-title">'+escH(e.name)+'</div>'+
+          (e.description ? '<div class="exo-card-desc">'+escH(e.description)+'</div>' : '')+
+          '<div class="exo-card-tags">'+tagsHtml+'</div>'+
+          '<div class="exo-card-actions">'+
+            '<button class="btn btn-secondary btn-sm" data-id="'+e.id+'" data-action="view">&#128065; Voir</button>'+
+            '<button class="btn btn-secondary btn-sm" data-id="'+e.id+'" data-action="edit">&#9999;&#65039;</button>'+
+            '<button class="btn btn-danger btn-sm" data-id="'+e.id+'" data-action="del">&#128465;</button>'+
+          '</div>'+
+        '</div>';
+      card.addEventListener('dragstart', function() { dragId = e.id; dragFromLib = true; });
+      card.querySelector('[data-action=view]').addEventListener('click', function() { openDetail(e.id); });
+      card.querySelector('[data-action=edit]').addEventListener('click', function() { openExoModal(e.id); });
+      card.querySelector('[data-action=del]').addEventListener('click',  function() { deleteExo(e.id); });
+      grid.appendChild(card);
+    });
+  }
+
+  document.getElementById('exo-search').addEventListener('input', renderExos);
+
+  // ---- LIBRARY ----
+  function renderLib() {
+    var search = (document.getElementById('lib-search') || {value:''}).value.toLowerCase();
+    var filtered = exercises.filter(function(e) {
+      return !search || e.name.toLowerCase().indexOf(search) >= 0;
+    });
+    var list = document.getElementById('lib-list');
+    if (!filtered.length) {
+      list.innerHTML = '<div style="text-align:center;padding:2rem;color:var(--gray);font-size:.8rem">' + (exercises.length === 0 ? 'Aucun exercice cr\u00e9\u00e9' : 'Aucun r\u00e9sultat') + '</div>';
+      return;
+    }
+    list.innerHTML = '';
+    filtered.forEach(function(e) {
+      var item = document.createElement('div');
+      item.className = 'lib-item';
+      item.draggable = true;
+      item.innerHTML =
+        '<div class="lib-thumb">' + (e.image ? '<img src="'+e.image+'" alt="">' : '&#127951;') + '</div>'+
+        '<div class="lib-info"><div class="lib-name">'+escH(e.name)+'</div>'+(e.category?'<div class="lib-cat">'+escH(e.category)+'</div>':'')+'</div>'+
+        '<span class="drag-handle">&#10781;</span>';
+      item.addEventListener('dragstart', function() { dragId = e.id; dragFromLib = true; });
+      list.appendChild(item);
+    });
+  }
+
+  document.getElementById('lib-search').addEventListener('input', renderLib);
+
+  // ---- DROP ZONE ----
+  var dz = document.getElementById('drop-zone');
+  dz.addEventListener('dragover', function(ev) { ev.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', function() { dz.classList.remove('over'); });
+  dz.addEventListener('drop', function(ev) { ev.preventDefault(); dz.classList.remove('over'); handleDrop(); });
+
+  function handleDrop() {
+    if (!dragId) return;
+    if (!exercises.find(function(x) { return x.id === dragId; })) return;
+    session.items.push({ exoId: dragId, duration: 10 });
+    dragId = null;
+    renderSesBuilder();
+  }
+
+  function removeSesItem(idx) { session.items.splice(idx, 1); renderSesBuilder(); }
+
+  function updateSesStats() {
+    var n = session.items.length;
+    var t = session.items.reduce(function(s, i) { return s + (i.duration || 0); }, 0);
+    document.getElementById('stat-exos').textContent = n;
+    document.getElementById('stat-dur').textContent  = fmtDur(t);
+  }
+
+  function renderSesBuilder() {
+    var list = document.getElementById('ses-list');
+    var hint = document.getElementById('drop-hint');
+    if (!session.items.length) { list.innerHTML = ''; hint.style.display = 'flex'; updateSesStats(); return; }
+    hint.style.display = 'none';
+    list.innerHTML = '';
+    session.items.forEach(function(item, idx) {
+      var e = exercises.find(function(x) { return x.id === item.exoId; });
+      if (!e) return;
+      var row = document.createElement('div');
+      row.className = 'ses-item';
+      row.draggable = true;
+      row.innerHTML =
+        '<span class="ses-drag">&#10781;</span>'+
+        '<div class="ses-num">'+(idx+1)+'</div>'+
+        '<div class="ses-thumb">'+(e.image ? '<img src="'+e.image+'" alt="">' : '&#127951;')+'</div>'+
+        '<div class="ses-info"><div class="ses-name">'+escH(e.name)+'</div>'+(e.category?'<div class="ses-cat">'+escH(e.category)+'</div>':'')+'</div>'+
+        '<div class="ses-dur"><input type="number" class="dur-input" value="'+item.duration+'" min="1" max="180"> <span class="dur-label">min</span></div>'+
+        '<button class="ses-remove" title="Retirer">&#10005;</button>';
+      row.querySelector('.dur-input').addEventListener('change', function() {
+        session.items[idx].duration = parseInt(this.value) || 0;
+        updateSesStats();
+      });
+      row.querySelector('.ses-remove').addEventListener('click', function() { removeSesItem(idx); });
+      row.addEventListener('dragstart', function() { dragFromLib = false; dragSesIdx = idx; });
+      row.addEventListener('dragover', function(ev) { ev.preventDefault(); row.classList.add('drop-over'); });
+      row.addEventListener('dragleave', function() { row.classList.remove('drop-over'); });
+      row.addEventListener('drop', function(ev) {
+        ev.stopPropagation(); ev.preventDefault();
+        row.classList.remove('drop-over');
+        if (dragFromLib) { handleDrop(); return; }
+        if (dragSesIdx === null || dragSesIdx === idx) return;
+        var moved = session.items.splice(dragSesIdx, 1)[0];
+        session.items.splice(idx, 0, moved);
+        dragSesIdx = null; renderSesBuilder();
+      });
+      list.appendChild(row);
+    });
+    updateSesStats();
+  }
+
+  document.getElementById('btn-clear-session').addEventListener('click', function() {
+    if (session.items.length && !confirm('Effacer la s\u00e9ance en cours ?')) return;
+    session = { items: [] };
+    document.getElementById('ses-title').value = '';
+    document.getElementById('ses-level').value = '';
+    document.getElementById('ses-team').value  = '';
+    document.getElementById('ses-goals').value = '';
+    renderSesBuilder();
+  });
+
+  document.getElementById('btn-save-session').addEventListener('click', function() {
+    var title = document.getElementById('ses-title').value.trim();
+    if (!title)              { toast('\u26a0\ufe0f Le titre est obligatoire'); return; }
+    if (!session.items.length){ toast('\u26a0\ufe0f Ajoutez au moins un exercice'); return; }
+    var s = {
+      id:            genId(),
+      title:         title,
+      level:         document.getElementById('ses-level').value,
+      team:          document.getElementById('ses-team').value,
+      goals:         document.getElementById('ses-goals').value.trim(),
+      items:         session.items.slice(),
+      totalDuration: session.items.reduce(function(s,i){return s+(i.duration||0);},0),
+      createdAt:     Date.now()
+    };
+    savedSessions.unshift(s); saveSess();
+    toast('\u2705 S\u00e9ance enregistr\u00e9e !');
+    document.getElementById('btn-clear-session').click();
+    showPage('sessions');
+  });
+
+  document.getElementById('btn-print').addEventListener('click', function() { window.print(); });
+
+  // ---- SESSIONS LIST ----
+  function renderSessions() {
+    var grid = document.getElementById('sessions-grid');
+    document.getElementById('sessions-count').textContent = savedSessions.length + ' s\u00e9ance' + (savedSessions.length !== 1 ? 's' : '');
+    if (!savedSessions.length) {
+      grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1"><div class="empty-icon">&#128203;</div><h3>Aucune s\u00e9ance</h3><p>Cr\u00e9ez votre premi\u00e8re s\u00e9ance</p></div>';
+      return;
+    }
+    grid.innerHTML = '';
+    savedSessions.forEach(function(s, si) {
+      var card = document.createElement('div');
+      card.className = 'ses-card';
+      var pills = s.items.slice(0,4).map(function(item) {
+        var e = exercises.find(function(x){return x.id===item.exoId;});
+        return e ? '<span class="exo-pill">'+escH(e.name)+'</span>' : '';
+      }).join('');
+      if (s.items.length > 4) pills += '<span class="exo-pill">+' + (s.items.length-4) + '</span>';
+      var date = new Date(s.createdAt).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'});
+      card.innerHTML =
+        '<div class="ses-card-hdr"><div>'+
+          '<div class="ses-card-title">'+escH(s.title)+'</div>'+
+          '<div class="ses-card-date">'+date+'</div>'+
+        '</div></div>'+
+        '<div class="ses-card-meta">'+
+          '<span class="meta-pill">&#9201; '+fmtDur(s.totalDuration)+'</span>'+
+          '<span class="meta-pill">&#127951; '+s.items.length+' exo'+(s.items.length>1?'s':'')+'</span>'+
+          (s.level ? '<span class="meta-pill">'+escH(s.level)+'</span>' : '')+
+          (s.team  ? '<span class="meta-pill">'+escH(s.team)+'</span>'  : '')+
+        '</div>'+
+        (s.goals ? '<div style="font-size:.78rem;color:var(--gray);margin-bottom:.8rem;font-style:italic">&laquo;'+escH(s.goals.slice(0,80))+(s.goals.length>80?'\u2026':'')+'&raquo;</div>' : '')+
+        '<div class="exo-pills">'+pills+'</div>'+
+        '<div class="ses-card-actions">'+
+          '<button class="btn btn-secondary btn-sm" data-action="edit">&#9999;&#65039; Modifier</button>'+
+          '<button class="btn btn-danger btn-sm" data-action="del">&#128465;</button>'+
+        '</div>';
+      card.addEventListener('click', function() { openSesDetail(si); });
+      card.querySelector('[data-action=edit]').addEventListener('click', function(ev) {
+        ev.stopPropagation(); loadSesForEdit(si);
+      });
+      card.querySelector('[data-action=del]').addEventListener('click', function(ev) {
+        ev.stopPropagation();
+        if (!confirm('Supprimer cette s\u00e9ance ?')) return;
+        savedSessions.splice(si,1); saveSess(); renderSessions(); toast('\ud83d\uddd1 S\u00e9ance supprim\u00e9e');
+      });
+      grid.appendChild(card);
+    });
+  }
+
+  function openSesDetail(idx) {
+    var s = savedSessions[idx]; if (!s) return;
+    document.getElementById('sd-title').textContent = s.title;
+    var ps = 'background:rgba(245,200,66,.06);border:1px solid rgba(245,200,66,.13);padding:3px 10px;border-radius:20px;font-size:.72rem;color:var(--gold);font-family:"JetBrains Mono",monospace';
+    var html = '<div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.3rem">';
+    html += '<span style="'+ps+'">&#9201; '+fmtDur(s.totalDuration)+'</span>';
+    html += '<span style="'+ps+'">&#127951; '+s.items.length+' exercice'+(s.items.length>1?'s':'')+'</span>';
+    if (s.level) html += '<span style="'+ps+'">'+escH(s.level)+'</span>';
+    if (s.team)  html += '<span style="'+ps+'">'+escH(s.team)+'</span>';
+    html += '</div>';
+    if (s.goals) html += '<div class="det-section"><div class="det-label">Objectifs</div><div class="det-text">'+escH(s.goals)+'</div></div>';
+    html += '<div class="det-label" style="margin-bottom:.85rem">Programme</div>';
+    s.items.forEach(function(item, i) {
+      var e = exercises.find(function(x){return x.id===item.exoId;});
+      if (!e) { html += '<div style="color:var(--gray);font-size:.8rem;padding:7px">Exercice supprim\u00e9</div>'; return; }
+      html += '<div style="display:flex;gap:9px;padding:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:9px;margin-bottom:6px;align-items:center">';
+      html += '<div style="width:25px;height:25px;background:var(--gold);color:#000b2a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.76rem;flex-shrink:0;font-family:\'Bebas Neue\',sans-serif">'+(i+1)+'</div>';
+      if (e.image) html += '<div style="width:46px;height:36px;border-radius:6px;overflow:hidden;flex-shrink:0"><img src="'+e.image+'" style="width:100%;height:100%;object-fit:cover" alt=""></div>';
+      else         html += '<div style="width:46px;height:36px;border-radius:6px;background:var(--navy-light);display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex-shrink:0">&#127951;</div>';
+      html += '<div style="flex:1"><div style="font-weight:600;color:var(--white);font-size:.85rem">'+escH(e.name)+'</div>';
+      if (e.category) html += '<div style="font-size:.68rem;color:var(--gold);font-family:\'JetBrains Mono\',monospace">'+escH(e.category)+'</div>';
+      html += '</div><div style="font-family:\'JetBrains Mono\',monospace;color:var(--gold);font-size:.86rem;font-weight:600">'+item.duration+' min</div></div>';
+    });
+    document.getElementById('sd-body').innerHTML = html;
+    document.getElementById('modal-ses-detail').classList.add('open');
+  }
+
+  document.getElementById('modal-sd-close').addEventListener('click', function() {
+    document.getElementById('modal-ses-detail').classList.remove('open');
+  });
+
+  function loadSesForEdit(idx) {
+    var s = savedSessions[idx];
+    session = { items: s.items.slice() };
+    showPage('builder');
+    setTimeout(function() {
+      document.getElementById('ses-title').value = s.title;
+      document.getElementById('ses-level').value = s.level || '';
+      document.getElementById('ses-team').value  = s.team  || '';
+      document.getElementById('ses-goals').value = s.goals || '';
+      renderSesBuilder();
+      savedSessions.splice(idx, 1); saveSess();
+    }, 100);
+  }
+
+  // ---- ESCAPE HTML ----
+  function escH(str) {
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+      .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  }
+
+  // ---- INIT ----
+  renderFilters();
+  renderExos();
+})();
+</script>
+</body>
+</html>
